@@ -3,7 +3,7 @@
    and runs in a worker. Only idle + the next move are decoded. */
 (function () {
   const BASE = new URL("girl-a/", document.currentScript.src);
-  const ASSET_V = "9";
+  const ASSET_V = "10";
   function assetUrl(rel) {
     const u = new URL(rel, BASE);
     u.searchParams.set("v", ASSET_V);
@@ -74,13 +74,24 @@
     { name: "Lila & Flieder", top: "#8a5cc8", skirt: "#c9b3e6", swatch: "#8a5cc8", swatch2: "#c9b3e6" },
     { name: "Gr\u00fcn & Wei\u00df", top: "#2e8b57", skirt: "#fbf5ec", swatch: "#2e8b57", swatch2: "#fbf5ec" }
   ];
+  const HOODIE = [
+    { name: "Flieder & Jeansblau", top: "#c9b3e6", skirt: "#4a6fa5", swatch: "#c9b3e6", swatch2: "#4a6fa5" },
+    { name: "Rosa & Wei\u00df", top: "#f4b3c3", skirt: "#fbf5ec", swatch: "#f4b3c3", swatch2: "#fbf5ec" },
+    { name: "Mint & Navy", top: "#a8e6c1", skirt: "#233468", swatch: "#a8e6c1", swatch2: "#233468" },
+    { name: "Grau & Schwarz", top: "#a3a7b0", skirt: "#222226", swatch: "#a3a7b0", swatch2: "#222226" },
+    { name: "Gelb & Jeansblau", top: "#ffd966", skirt: "#4a6fa5", swatch: "#ffd966", swatch2: "#4a6fa5" },
+    { name: "Schwarz & Grau", top: "#222226", skirt: "#8d929c", swatch: "#222226", swatch2: "#8d929c" },
+    { name: "Himmelblau & Wei\u00df", top: "#b8d8fb", skirt: "#fbf5ec", swatch: "#b8d8fb", swatch2: "#fbf5ec" },
+    { name: "Koralle & Schwarz", top: "#ff8f73", skirt: "#222226", swatch: "#ff8f73", swatch2: "#222226" }
+  ];
   const LOOKS = [
     { id: "cardigan", label: "Cardigan", recolorOutfit: true, kind: "separates", json: "girl-a.json", root: "" },
     { id: "hunter", label: "D\u00e4monenj\u00e4gerin", recolorOutfit: false, kind: "fixed", json: "looks/girl-a-hunter/girl-a-hunter.json", root: "looks/girl-a-hunter/" },
     { id: "dress", label: "Alltagskleid", recolorOutfit: true, kind: "dress", json: "looks/girl-a-dress/girl-a-dress.json", root: "looks/girl-a-dress/" },
     { id: "stage", label: "B\u00fchnen-Outfit", recolorOutfit: true, kind: "stage", json: "looks/girl-a-stage/girl-a-stage.json", root: "looks/girl-a-stage/" },
     { id: "casual", label: "Freizeit-Outfit", recolorOutfit: true, kind: "casual", json: "looks/girl-a-casual/girl-a-casual.json", root: "looks/girl-a-casual/" },
-    { id: "sport", label: "Sport-Outfit", recolorOutfit: true, kind: "sport", json: "looks/girl-a-sport/girl-a-sport.json", root: "looks/girl-a-sport/" }
+    { id: "sport", label: "Sport-Outfit", recolorOutfit: true, kind: "sport", json: "looks/girl-a-sport/girl-a-sport.json", root: "looks/girl-a-sport/" },
+    { id: "hoodie", label: "Hoodie-Look", recolorOutfit: true, kind: "hoodie", json: "looks/girl-a-hoodie/girl-a-hoodie.json", root: "looks/girl-a-hoodie/" }
   ];
   const LOOK_BY = {};
   LOOKS.forEach(function (o) { LOOK_BY[o.id] = o; });
@@ -93,7 +104,7 @@
   ];
 
   const look = {
-    outfit: "cardigan", dress: 0, stage: 0, casual: 0, sport: 0,
+    outfit: "cardigan", dress: 0, stage: 0, casual: 0, sport: 0, hoodie: 0,
     hair: 0, top: 2, skirt: 0, skin: 1,
     acc: { crown: false, sunglasses: false, pendant: false, bow: false, earrings: false }
   };
@@ -159,6 +170,7 @@
         if (o.stage != null) look.stage = clamp(o.stage, STAGE.length);
         if (o.casual != null) look.casual = clamp(o.casual, CASUAL.length);
         if (o.sport != null) look.sport = clamp(o.sport, SPORT.length);
+        if (o.hoodie != null) look.hoodie = clamp(o.hoodie, HOODIE.length);
         if (o.hair != null) look.hair = clamp(o.hair, HAIR.length);
         if (o.top != null) look.top = clamp(o.top, CLOTH.length);
         if (o.skirt != null) look.skirt = clamp(o.skirt, CLOTH.length);
@@ -331,8 +343,8 @@
     const meta = LOOK_BY[look.outfit] || LOOKS[0];
     return {
       hair: HAIR[look.hair].hex,
-      top: meta.kind === "dress" ? DRESS[look.dress].hex : meta.kind === "stage" ? STAGE[look.stage].top : meta.kind === "casual" ? CASUAL[look.casual].top : meta.kind === "sport" ? SPORT[look.sport].top : CLOTH[look.top].hex,
-      skirt: meta.kind === "stage" ? STAGE[look.stage].skirt : meta.kind === "casual" ? CASUAL[look.casual].skirt : meta.kind === "sport" ? SPORT[look.sport].skirt : CLOTH[look.skirt].hex,
+      top: meta.kind === "dress" ? DRESS[look.dress].hex : meta.kind === "stage" ? STAGE[look.stage].top : meta.kind === "casual" ? CASUAL[look.casual].top : meta.kind === "sport" ? SPORT[look.sport].top : meta.kind === "hoodie" ? HOODIE[look.hoodie].top : CLOTH[look.top].hex,
+      skirt: meta.kind === "stage" ? STAGE[look.stage].skirt : meta.kind === "casual" ? CASUAL[look.casual].skirt : meta.kind === "sport" ? SPORT[look.sport].skirt : meta.kind === "hoodie" ? HOODIE[look.hoodie].skirt : CLOTH[look.skirt].hex,
       skin: SKIN[look.skin].hex,
       skinOff: !!SKIN[look.skin].base,
       refHair: refLabs.hair,
@@ -920,29 +932,31 @@
       run(m);
     }).catch(function () {});
   }
-  function setLook(p) {
-    if (!p) return;
-    if (p.outfit && LOOK_BY[p.outfit] && p.outfit !== look.outfit) {
-      look.outfit = p.outfit;
-      saveLook();
-      switchOutfit(p.outfit);
-      return;
-    }
+  function applyLookFields(p) {
     let color = false;
     if (p.dress != null && clamp(p.dress, DRESS.length) !== look.dress) { look.dress = clamp(p.dress, DRESS.length); color = true; }
     if (p.stage != null && clamp(p.stage, STAGE.length) !== look.stage) { look.stage = clamp(p.stage, STAGE.length); color = true; }
     if (p.casual != null && clamp(p.casual, CASUAL.length) !== look.casual) { look.casual = clamp(p.casual, CASUAL.length); color = true; }
     if (p.sport != null && clamp(p.sport, SPORT.length) !== look.sport) { look.sport = clamp(p.sport, SPORT.length); color = true; }
+    if (p.hoodie != null && clamp(p.hoodie, HOODIE.length) !== look.hoodie) { look.hoodie = clamp(p.hoodie, HOODIE.length); color = true; }
     if (p.hair != null && clamp(p.hair, HAIR.length) !== look.hair) { look.hair = clamp(p.hair, HAIR.length); color = true; }
     if (p.top != null && clamp(p.top, CLOTH.length) !== look.top) { look.top = clamp(p.top, CLOTH.length); color = true; }
     if (p.skirt != null && clamp(p.skirt, CLOTH.length) !== look.skirt) { look.skirt = clamp(p.skirt, CLOTH.length); color = true; }
     if (p.skin != null && clamp(p.skin, SKIN.length) !== look.skin) { look.skin = clamp(p.skin, SKIN.length); color = true; }
     if (p.acc) {
       ["crown", "sunglasses", "pendant", "bow", "earrings"].forEach(function (k) {
-        if (typeof p.acc[k] === "boolean") look.acc[k] = p.acc[k];
+        if (typeof p.acc[k] === "boolean" && look.acc[k] !== p.acc[k]) look.acc[k] = p.acc[k];
       });
     }
+    return color;
+  }
+  function setLook(p) {
+    if (!p) return;
+    const switching = !!(p.outfit && LOOK_BY[p.outfit] && p.outfit !== look.outfit);
+    if (switching) look.outfit = p.outfit;
+    const color = applyLookFields(p);
     saveLook();
+    if (switching) { switchOutfit(p.outfit); return; }
     if (color) {
       gen++;
       recolorQ.length = 0;
@@ -959,12 +973,15 @@
     }
   }
   function randomize() {
+    const ids = LOOKS.map(function (o) { return o.id; });
     setLook({
+      outfit: ids[Math.floor(Math.random() * ids.length)],
       hair: Math.floor(Math.random() * HAIR.length),
       dress: Math.floor(Math.random() * DRESS.length),
       stage: Math.floor(Math.random() * STAGE.length),
       casual: Math.floor(Math.random() * CASUAL.length),
       sport: Math.floor(Math.random() * SPORT.length),
+      hoodie: Math.floor(Math.random() * HOODIE.length),
       top: Math.floor(Math.random() * CLOTH.length),
       skirt: Math.floor(Math.random() * CLOTH.length),
       skin: Math.floor(Math.random() * SKIN.length),
@@ -977,6 +994,71 @@
       }
     });
   }
+  const FAV_KEY = "dpztest_ga_favs_v1";
+  const favs = [null, null, null];
+  let favNext = 0;
+  function snapshotLook() {
+    return {
+      outfit: look.outfit, dress: look.dress, stage: look.stage, casual: look.casual,
+      sport: look.sport, hoodie: look.hoodie, hair: look.hair, top: look.top,
+      skirt: look.skirt, skin: look.skin, acc: Object.assign({}, look.acc)
+    };
+  }
+  function sanitizeFav(o) {
+    if (!o || typeof o !== "object" || !o.outfit || !LOOK_BY[o.outfit]) return null;
+    const acc = { crown: false, sunglasses: false, pendant: false, bow: false, earrings: false };
+    if (o.acc) ["crown", "sunglasses", "pendant", "bow", "earrings"].forEach(function (k) {
+      if (typeof o.acc[k] === "boolean") acc[k] = o.acc[k];
+    });
+    return {
+      outfit: o.outfit,
+      dress: clamp(o.dress, DRESS.length),
+      stage: clamp(o.stage, STAGE.length),
+      casual: clamp(o.casual, CASUAL.length),
+      sport: clamp(o.sport, SPORT.length),
+      hoodie: clamp(o.hoodie, HOODIE.length),
+      hair: clamp(o.hair, HAIR.length),
+      top: clamp(o.top, CLOTH.length),
+      skirt: clamp(o.skirt, CLOTH.length),
+      skin: clamp(o.skin, SKIN.length),
+      acc: acc
+    };
+  }
+  function saveFavs() {
+    try { localStorage.setItem(FAV_KEY, JSON.stringify({ next: favNext, slots: favs })); } catch (e) {}
+  }
+  function loadFavs() {
+    try {
+      const s = localStorage.getItem(FAV_KEY);
+      if (!s) return;
+      const o = JSON.parse(s);
+      const slots = Array.isArray(o) ? o : (o && o.slots);
+      if (!Array.isArray(slots)) return;
+      for (let i = 0; i < 3; i++) favs[i] = sanitizeFav(slots[i]);
+      if (o && typeof o.next === "number") favNext = ((o.next | 0) % 3 + 3) % 3;
+    } catch (e) {}
+  }
+  function saveFavourite() {
+    let i = -1;
+    for (let k = 0; k < 3; k++) if (!favs[k]) { i = k; break; }
+    if (i < 0) i = favNext;
+    favNext = (i + 1) % 3;
+    favs[i] = snapshotLook();
+    saveFavs();
+    return i;
+  }
+  function loadFavourite(i) {
+    i = i | 0;
+    if (i < 0 || i > 2 || !favs[i]) return false;
+    const f = favs[i];
+    setLook({
+      outfit: f.outfit, dress: f.dress, stage: f.stage, casual: f.casual, sport: f.sport,
+      hoodie: f.hoodie, hair: f.hair, top: f.top, skirt: f.skirt, skin: f.skin,
+      acc: Object.assign({}, f.acc)
+    });
+    return true;
+  }
+  loadFavs();
   function seek(id) {
     freeze = id;
     if (manifest && manifest.frames[id]) {
@@ -1101,7 +1183,7 @@
       blobs: Object.keys(blobP).length,
       queue: recolorQ.length,
       busy: busy,
-      look: { outfit: look.outfit, dress: look.dress, stage: look.stage, casual: look.casual, sport: look.sport, hair: look.hair, top: look.top, skirt: look.skirt, skin: look.skin, acc: Object.assign({}, look.acc) },
+      look: { outfit: look.outfit, dress: look.dress, stage: look.stage, casual: look.casual, sport: look.sport, hoodie: look.hoodie, hair: look.hair, top: look.top, skirt: look.skirt, skin: look.skin, acc: Object.assign({}, look.acc) },
       perf: { worst: perfWorst, over32: perfOver, n: perfN },
       warm: !!(bag[0] && moveReady(bag[0])),
       highlights: songPlan ? songPlan.highlights.length : 0,
@@ -1178,6 +1260,7 @@
     STAGE: STAGE,
     CASUAL: CASUAL,
     SPORT: SPORT,
+    HOODIE: HOODIE,
     SKIN: SKIN,
     LOOKS: LOOKS.map(function (o) { return { id: o.id, label: o.label, recolorOutfit: o.recolorOutfit, kind: o.kind }; }),
     get look() { return look; },
@@ -1187,6 +1270,9 @@
     hit: hit,
     setLook: setLook,
     randomize: randomize,
+    saveFavourite: saveFavourite,
+    loadFavourite: loadFavourite,
+    favFilled: function (i) { return !!favs[i | 0]; },
     requestMove: requestMove,
     seek: seek,
     release: release,
