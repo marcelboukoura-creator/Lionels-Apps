@@ -3,7 +3,7 @@
    and runs in a worker. Only idle + the next move are decoded. */
 (function () {
   const BASE = new URL("girl-a/", document.currentScript.src);
-  const ASSET_V = "11";
+  const ASSET_V = "12";
   function assetUrl(rel) {
     const u = new URL(rel, BASE);
     u.searchParams.set("v", ASSET_V);
@@ -94,6 +94,16 @@
     { name: "Koralle & Schwarz", top: "#ff8f73", skirt: "#222226", swatch: "#ff8f73", swatch2: "#222226" },
     { name: "Wei\u00df & Mint", top: "#fbf5ec", skirt: "#a8e6c1", swatch: "#fbf5ec", swatch2: "#a8e6c1" }
   ];
+  const GALA = [
+    { name: "Saphirblau", hex: "#1f3f9a", swatch: "#1f3f9a" },
+    { name: "Smaragdgr\u00fcn", hex: "#1e7a55", swatch: "#1e7a55" },
+    { name: "Bordeaux", hex: "#7a1530", swatch: "#7a1530" },
+    { name: "Mitternachtsschwarz", hex: "#222226", swatch: "#222226" },
+    { name: "Champagner", hex: "#e9d6b0", swatch: "#e9d6b0" },
+    { name: "Silbergrau", hex: "#c8ccd6", swatch: "#c8ccd6" },
+    { name: "Altrosa", hex: "#e8a7b5", swatch: "#e8a7b5" },
+    { name: "Royal-Lila", hex: "#5b2a86", swatch: "#5b2a86" }
+  ];
   const LOOKS = [
     { id: "cardigan", label: "Cardigan", recolorOutfit: true, kind: "separates", json: "girl-a.json", root: "" },
     { id: "hunter", label: "D\u00e4monenj\u00e4gerin", recolorOutfit: false, kind: "fixed", json: "looks/girl-a-hunter/girl-a-hunter.json", root: "looks/girl-a-hunter/" },
@@ -102,7 +112,8 @@
     { id: "casual", label: "Freizeit-Outfit", recolorOutfit: true, kind: "casual", json: "looks/girl-a-casual/girl-a-casual.json", root: "looks/girl-a-casual/" },
     { id: "sport", label: "Sport-Outfit", recolorOutfit: true, kind: "sport", json: "looks/girl-a-sport/girl-a-sport.json", root: "looks/girl-a-sport/" },
     { id: "hoodie", label: "Hoodie-Look", recolorOutfit: true, kind: "hoodie", json: "looks/girl-a-hoodie/girl-a-hoodie.json", root: "looks/girl-a-hoodie/" },
-    { id: "overalls", label: "Latzhosen-Look", recolorOutfit: true, kind: "overalls", json: "looks/girl-a-overalls/girl-a-overalls.json", root: "looks/girl-a-overalls/" }
+    { id: "overalls", label: "Latzhosen-Look", recolorOutfit: true, kind: "overalls", json: "looks/girl-a-overalls/girl-a-overalls.json", root: "looks/girl-a-overalls/" },
+    { id: "gala", label: "Gala-Look", recolorOutfit: true, kind: "gala", json: "looks/girl-a-gala/girl-a-gala.json", root: "looks/girl-a-gala/" }
   ];
   const LOOK_BY = {};
   LOOKS.forEach(function (o) { LOOK_BY[o.id] = o; });
@@ -115,7 +126,8 @@
   ];
 
   const look = {
-    outfit: "cardigan", dress: 0, stage: 0, casual: 0, sport: 0, hoodie: 0, overalls: 0,
+    outfit: "cardigan", dress: 0, stage: 0, casual: 0, sport: 0, hoodie: 0, overalls: 0, gala: 0,
+    hairStyle: "waves",
     hair: 0, top: 2, skirt: 0, skin: 1,
     acc: { crown: false, sunglasses: false, pendant: false, bow: false, earrings: false }
   };
@@ -183,6 +195,9 @@
         if (o.sport != null) look.sport = clamp(o.sport, SPORT.length);
         if (o.hoodie != null) look.hoodie = clamp(o.hoodie, HOODIE.length);
         if (o.overalls != null) look.overalls = clamp(o.overalls, OVERALLS.length);
+        if (o.gala != null) look.gala = clamp(o.gala, GALA.length);
+        look.hairStyle = o.hairStyle === "ponytail" ? "ponytail" : "waves";
+        if (look.outfit !== "sport") look.hairStyle = "waves";
         if (o.hair != null) look.hair = clamp(o.hair, HAIR.length);
         if (o.top != null) look.top = clamp(o.top, CLOTH.length);
         if (o.skirt != null) look.skirt = clamp(o.skirt, CLOTH.length);
@@ -355,7 +370,7 @@
     const meta = LOOK_BY[look.outfit] || LOOKS[0];
     return {
       hair: HAIR[look.hair].hex,
-      top: meta.kind === "dress" ? DRESS[look.dress].hex : meta.kind === "stage" ? STAGE[look.stage].top : meta.kind === "casual" ? CASUAL[look.casual].top : meta.kind === "sport" ? SPORT[look.sport].top : meta.kind === "hoodie" ? HOODIE[look.hoodie].top : meta.kind === "overalls" ? OVERALLS[look.overalls].top : CLOTH[look.top].hex,
+      top: meta.kind === "dress" ? DRESS[look.dress].hex : meta.kind === "stage" ? STAGE[look.stage].top : meta.kind === "casual" ? CASUAL[look.casual].top : meta.kind === "sport" ? SPORT[look.sport].top : meta.kind === "hoodie" ? HOODIE[look.hoodie].top : meta.kind === "overalls" ? OVERALLS[look.overalls].top : meta.kind === "gala" ? GALA[look.gala].hex : CLOTH[look.top].hex,
       skirt: meta.kind === "stage" ? STAGE[look.stage].skirt : meta.kind === "casual" ? CASUAL[look.casual].skirt : meta.kind === "sport" ? SPORT[look.sport].skirt : meta.kind === "hoodie" ? HOODIE[look.hoodie].skirt : meta.kind === "overalls" ? OVERALLS[look.overalls].skirt : CLOTH[look.skirt].hex,
       skin: SKIN[look.skin].hex,
       skinOff: !!SKIN[look.skin].base,
@@ -912,10 +927,27 @@
     cache.clear();
     gen++;
   }
+  function activeRoot() {
+    const meta = LOOK_BY[look.outfit] || LOOKS[0];
+    if (look.outfit === "sport" && look.hairStyle === "ponytail") return "looks/girl-a-sport-ponytail/";
+    return meta.root;
+  }
+  function hairStyleFor(style, outfit) {
+    return style === "ponytail" && outfit === "sport" ? "ponytail" : "waves";
+  }
+  function rearmCurrent() {
+    const id = look.outfit;
+    if (manifestCache[id]) {
+      dropLoadedFrames();
+      armLook(manifestCache[id]);
+      return;
+    }
+    switchOutfit(id);
+  }
   function armLook(m) {
     const meta = LOOK_BY[look.outfit] || LOOKS[0];
     manifest = m;
-    lookRoot = meta.root;
+    lookRoot = activeRoot();
     prepRef();
     const ids = idleIds();
     const cur = currentId();
@@ -952,6 +984,7 @@
     if (p.sport != null && clamp(p.sport, SPORT.length) !== look.sport) { look.sport = clamp(p.sport, SPORT.length); color = true; }
     if (p.hoodie != null && clamp(p.hoodie, HOODIE.length) !== look.hoodie) { look.hoodie = clamp(p.hoodie, HOODIE.length); color = true; }
     if (p.overalls != null && clamp(p.overalls, OVERALLS.length) !== look.overalls) { look.overalls = clamp(p.overalls, OVERALLS.length); color = true; }
+    if (p.gala != null && clamp(p.gala, GALA.length) !== look.gala) { look.gala = clamp(p.gala, GALA.length); color = true; }
     if (p.hair != null && clamp(p.hair, HAIR.length) !== look.hair) { look.hair = clamp(p.hair, HAIR.length); color = true; }
     if (p.top != null && clamp(p.top, CLOTH.length) !== look.top) { look.top = clamp(p.top, CLOTH.length); color = true; }
     if (p.skirt != null && clamp(p.skirt, CLOTH.length) !== look.skirt) { look.skirt = clamp(p.skirt, CLOTH.length); color = true; }
@@ -965,11 +998,16 @@
   }
   function setLook(p) {
     if (!p) return;
-    const switching = !!(p.outfit && LOOK_BY[p.outfit] && p.outfit !== look.outfit);
-    if (switching) look.outfit = p.outfit;
+    const nextOutfit = p.outfit && LOOK_BY[p.outfit] ? p.outfit : look.outfit;
+    const switching = nextOutfit !== look.outfit;
+    const nextHair = hairStyleFor(p.hairStyle != null ? p.hairStyle : look.hairStyle, nextOutfit);
+    const restyle = nextHair !== look.hairStyle;
+    look.hairStyle = nextHair;
+    if (switching) look.outfit = nextOutfit;
     const color = applyLookFields(p);
     saveLook();
-    if (switching) { switchOutfit(p.outfit); return; }
+    if (switching) { switchOutfit(nextOutfit); return; }
+    if (restyle) { rearmCurrent(); return; }
     if (color) {
       gen++;
       recolorQ.length = 0;
@@ -987,8 +1025,10 @@
   }
   function randomize() {
     const ids = LOOKS.map(function (o) { return o.id; });
+    const outfit = ids[Math.floor(Math.random() * ids.length)];
     setLook({
-      outfit: ids[Math.floor(Math.random() * ids.length)],
+      outfit: outfit,
+      hairStyle: outfit === "sport" && Math.random() < 0.5 ? "ponytail" : "waves",
       hair: Math.floor(Math.random() * HAIR.length),
       dress: Math.floor(Math.random() * DRESS.length),
       stage: Math.floor(Math.random() * STAGE.length),
@@ -996,6 +1036,7 @@
       sport: Math.floor(Math.random() * SPORT.length),
       hoodie: Math.floor(Math.random() * HOODIE.length),
       overalls: Math.floor(Math.random() * OVERALLS.length),
+      gala: Math.floor(Math.random() * GALA.length),
       top: Math.floor(Math.random() * CLOTH.length),
       skirt: Math.floor(Math.random() * CLOTH.length),
       skin: Math.floor(Math.random() * SKIN.length),
@@ -1014,7 +1055,8 @@
   function snapshotLook() {
     return {
       outfit: look.outfit, dress: look.dress, stage: look.stage, casual: look.casual,
-      sport: look.sport, hoodie: look.hoodie, overalls: look.overalls, hair: look.hair, top: look.top,
+      sport: look.sport, hoodie: look.hoodie, overalls: look.overalls, gala: look.gala,
+      hairStyle: look.hairStyle, hair: look.hair, top: look.top,
       skirt: look.skirt, skin: look.skin, acc: Object.assign({}, look.acc)
     };
   }
@@ -1032,6 +1074,8 @@
       sport: clamp(o.sport, SPORT.length),
       hoodie: clamp(o.hoodie, HOODIE.length),
       overalls: clamp(o.overalls, OVERALLS.length),
+      gala: clamp(o.gala, GALA.length),
+      hairStyle: o.outfit === "sport" && o.hairStyle === "ponytail" ? "ponytail" : "waves",
       hair: clamp(o.hair, HAIR.length),
       top: clamp(o.top, CLOTH.length),
       skirt: clamp(o.skirt, CLOTH.length),
@@ -1068,7 +1112,8 @@
     const f = favs[i];
     setLook({
       outfit: f.outfit, dress: f.dress, stage: f.stage, casual: f.casual, sport: f.sport,
-      hoodie: f.hoodie, overalls: f.overalls, hair: f.hair, top: f.top, skirt: f.skirt, skin: f.skin,
+      hoodie: f.hoodie, overalls: f.overalls, gala: f.gala, hairStyle: f.hairStyle,
+      hair: f.hair, top: f.top, skirt: f.skirt, skin: f.skin,
       acc: Object.assign({}, f.acc)
     });
     return true;
@@ -1198,7 +1243,7 @@
       blobs: Object.keys(blobP).length,
       queue: recolorQ.length,
       busy: busy,
-      look: { outfit: look.outfit, dress: look.dress, stage: look.stage, casual: look.casual, sport: look.sport, hoodie: look.hoodie, overalls: look.overalls, hair: look.hair, top: look.top, skirt: look.skirt, skin: look.skin, acc: Object.assign({}, look.acc) },
+      look: { outfit: look.outfit, dress: look.dress, stage: look.stage, casual: look.casual, sport: look.sport, hoodie: look.hoodie, overalls: look.overalls, gala: look.gala, hairStyle: look.hairStyle, hair: look.hair, top: look.top, skirt: look.skirt, skin: look.skin, acc: Object.assign({}, look.acc) },
       perf: { worst: perfWorst, over32: perfOver, n: perfN },
       warm: !!(bag[0] && moveReady(bag[0])),
       highlights: songPlan ? songPlan.highlights.length : 0,
@@ -1219,7 +1264,7 @@
       .then(function (m) {
         manifestCache[meta.id] = m;
         manifest = m;
-        lookRoot = meta.root;
+        lookRoot = activeRoot();
         prepRef();
         const accKeys = Object.keys(m.accessories);
         return Promise.all(accKeys.map(loadAcc));
@@ -1277,6 +1322,7 @@
     SPORT: SPORT,
     HOODIE: HOODIE,
     OVERALLS: OVERALLS,
+    GALA: GALA,
     SKIN: SKIN,
     LOOKS: LOOKS.map(function (o) { return { id: o.id, label: o.label, recolorOutfit: o.recolorOutfit, kind: o.kind }; }),
     get look() { return look; },
