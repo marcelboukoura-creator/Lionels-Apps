@@ -663,6 +663,92 @@
     110
    ],
    "note": "backward glide is baked into the frames (hold frames drift up to 72 px of the 682x1024 source to the viewer's right, out frames glide back to x=0); keep character x fixed while playing it"
+  },
+  "shimmy": {
+   "label_de": "Schulter-Shimmy",
+   "in": [
+    "shimmy-1"
+   ],
+   "in_ms": [
+    130
+   ],
+   "hold": [
+    "shimmy-2",
+    "shimmy-3",
+    "shimmy-4",
+    "shimmy-5",
+    "shimmy-2",
+    "shimmy-4",
+    "shimmy-6",
+    "shimmy-2",
+    "shimmy-3",
+    "shimmy-4",
+    "shimmy-5",
+    "shimmy-2",
+    "shimmy-4",
+    "shimmy-6"
+   ],
+   "hold_ms": [
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    400,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    400
+   ],
+   "out": [
+    "shimmy-3",
+    "shimmy-1"
+   ],
+   "out_ms": [
+    130,
+    130
+   ]
+  },
+  "bodywave": {
+   "label_de": "Körperwelle",
+   "in": [
+    "bodywave-1",
+    "bodywave-2",
+    "bodywave-3"
+   ],
+   "in_ms": [
+    140,
+    140,
+    140
+   ],
+   "hold": [
+    "bodywave-4",
+    "bodywave-5",
+    "bodywave-6",
+    "bodywave-5",
+    "bodywave-4",
+    "bodywave-3",
+    "bodywave-2"
+   ],
+   "hold_ms": [
+    260,
+    140,
+    380,
+    140,
+    260,
+    140,
+    140
+   ],
+   "out": [
+    "bodywave-1"
+   ],
+   "out_ms": [
+    140
+   ]
   }
  },
  "frames": {
@@ -7247,6 +7333,678 @@
    "source": "girl-a-stage generated from base frame spin-9",
    "earGoldDetected": {
     "earL": true,
+    "earR": false
+   }
+  },
+  "shimmy-1": {
+   "file": "frames/shimmy-1.webp",
+   "mask": "masks/shimmy-1.webp",
+   "skin": "skin/shimmy-1.webp",
+   "facing": "front",
+   "anchorQuality": "detected",
+   "anchors": {
+    "eyeMid": [
+     250.4,
+     91.2
+    ],
+    "ed": 36.97,
+    "angleDeg": -6.44,
+    "crown": [
+     242.1,
+     17.8
+    ],
+    "earL": [
+     219.4,
+     109.2
+    ],
+    "earR": [
+     290.1,
+     93.5
+    ],
+    "bow": [
+     282.0,
+     44.9
+    ],
+    "neck": [
+     259.3,
+     170.2
+    ],
+    "pendant": [
+     250.4,
+     91.2
+    ],
+    "glasses": [
+     250.4,
+     91.2
+    ]
+   },
+   "accessoryVisible": {
+    "glasses": true,
+    "earL": true,
+    "earR": true,
+    "pendant": true,
+    "crown": true,
+    "bow": true
+   },
+   "source": "shimmy-1.png",
+   "earGoldDetected": {
+    "earL": true,
+    "earR": true
+   }
+  },
+  "shimmy-2": {
+   "file": "frames/shimmy-2.webp",
+   "mask": "masks/shimmy-2.webp",
+   "skin": "skin/shimmy-2.webp",
+   "facing": "front",
+   "anchorQuality": "detected",
+   "anchors": {
+    "eyeMid": [
+     256.1,
+     105.7
+    ],
+    "ed": 35.49,
+    "angleDeg": -10.39,
+    "crown": [
+     243.3,
+     35.9
+    ],
+    "earL": [
+     227.7,
+     125.0
+    ],
+    "earR": [
+     294.3,
+     105.3
+    ],
+    "bow": [
+     283.3,
+     59.2
+    ],
+    "neck": [
+     269.9,
+     180.8
+    ],
+    "pendant": [
+     256.1,
+     105.7
+    ],
+    "glasses": [
+     256.1,
+     105.7
+    ]
+   },
+   "accessoryVisible": {
+    "glasses": true,
+    "earL": true,
+    "earR": true,
+    "pendant": true,
+    "crown": true,
+    "bow": true
+   },
+   "source": "shimmy-2.png",
+   "earGoldDetected": {
+    "earL": true,
+    "earR": true
+   }
+  },
+  "shimmy-3": {
+   "file": "frames/shimmy-3.webp",
+   "mask": "masks/shimmy-3.webp",
+   "skin": "skin/shimmy-3.webp",
+   "facing": "front",
+   "anchorQuality": "detected",
+   "anchors": {
+    "eyeMid": [
+     257.5,
+     95.6
+    ],
+    "ed": 34.87,
+    "angleDeg": -11.73,
+    "crown": [
+     243.3,
+     27.3
+    ],
+    "earL": [
+     230.0,
+     115.2
+    ],
+    "earR": [
+     294.9,
+     94.3
+    ],
+    "bow": [
+     283.1,
+     49.3
+    ],
+    "neck": [
+     272.7,
+     169.0
+    ],
+    "pendant": [
+     257.5,
+     95.6
+    ],
+    "glasses": [
+     257.5,
+     95.6
+    ]
+   },
+   "accessoryVisible": {
+    "glasses": true,
+    "earL": true,
+    "earR": true,
+    "pendant": true,
+    "crown": true,
+    "bow": true
+   },
+   "source": "shimmy-3.png",
+   "earGoldDetected": {
+    "earL": true,
+    "earR": false
+   }
+  },
+  "shimmy-4": {
+   "file": "frames/shimmy-4.webp",
+   "mask": "masks/shimmy-4.webp",
+   "skin": "skin/shimmy-4.webp",
+   "facing": "front",
+   "anchorQuality": "detected",
+   "anchors": {
+    "eyeMid": [
+     255.0,
+     103.5
+    ],
+    "ed": 35.33,
+    "angleDeg": 7.94,
+    "crown": [
+     264.7,
+     33.5
+    ],
+    "earL": [
+     222.1,
+     112.8
+    ],
+    "earR": [
+     291.2,
+     115.0
+    ],
+    "bow": [
+     295.3,
+     68.1
+    ],
+    "neck": [
+     244.4,
+     178.7
+    ],
+    "pendant": [
+     255.0,
+     103.5
+    ],
+    "glasses": [
+     255.0,
+     103.5
+    ]
+   },
+   "accessoryVisible": {
+    "glasses": true,
+    "earL": true,
+    "earR": true,
+    "pendant": true,
+    "crown": true,
+    "bow": true
+   },
+   "source": "shimmy-4.png",
+   "earGoldDetected": {
+    "earL": true,
+    "earR": false
+   }
+  },
+  "shimmy-5": {
+   "file": "frames/shimmy-5.webp",
+   "mask": "masks/shimmy-5.webp",
+   "skin": "skin/shimmy-5.webp",
+   "facing": "front",
+   "anchorQuality": "detected",
+   "anchors": {
+    "eyeMid": [
+     244.9,
+     99.4
+    ],
+    "ed": 34.55,
+    "angleDeg": -17.63,
+    "crown": [
+     223.9,
+     33.5
+    ],
+    "earL": [
+     219.8,
+     121.4
+    ],
+    "earR": [
+     281.7,
+     94.3
+    ],
+    "bow": [
+     265.5,
+     51.1
+    ],
+    "neck": [
+     267.4,
+     170.2
+    ],
+    "pendant": [
+     244.9,
+     99.4
+    ],
+    "glasses": [
+     244.9,
+     99.4
+    ]
+   },
+   "accessoryVisible": {
+    "glasses": true,
+    "earL": true,
+    "earR": true,
+    "pendant": true,
+    "crown": true,
+    "bow": true
+   },
+   "source": "shimmy-5.png",
+   "earGoldDetected": {
+    "earL": true,
+    "earR": false
+   }
+  },
+  "shimmy-6": {
+   "file": "frames/shimmy-6.webp",
+   "mask": "masks/shimmy-6.webp",
+   "skin": "skin/shimmy-6.webp",
+   "facing": "front",
+   "anchorQuality": "detected",
+   "anchors": {
+    "eyeMid": [
+     251.5,
+     94.1
+    ],
+    "ed": 36.07,
+    "angleDeg": -3.58,
+    "crown": [
+     247.0,
+     22.1
+    ],
+    "earL": [
+     220.5,
+     110.1
+    ],
+    "earR": [
+     290.1,
+     98.3
+    ],
+    "bow": [
+     284.6,
+     50.5
+    ],
+    "neck": [
+     256.3,
+     171.5
+    ],
+    "pendant": [
+     251.5,
+     94.1
+    ],
+    "glasses": [
+     251.5,
+     94.1
+    ]
+   },
+   "accessoryVisible": {
+    "glasses": true,
+    "earL": true,
+    "earR": true,
+    "pendant": true,
+    "crown": true,
+    "bow": true
+   },
+   "source": "shimmy-6.png",
+   "earGoldDetected": {
+    "earL": true,
+    "earR": false
+   }
+  },
+  "bodywave-1": {
+   "file": "frames/bodywave-1.webp",
+   "mask": "masks/bodywave-1.webp",
+   "skin": "skin/bodywave-1.webp",
+   "facing": "front",
+   "anchorQuality": "detected",
+   "anchors": {
+    "eyeMid": [
+     251.0,
+     79.9
+    ],
+    "ed": 36.16,
+    "angleDeg": -4.25,
+    "crown": [
+     245.7,
+     7.8
+    ],
+    "earL": [
+     220.1,
+     96.3
+    ],
+    "earR": [
+     289.8,
+     83.6
+    ],
+    "bow": [
+     283.7,
+     35.8
+    ],
+    "neck": [
+     256.8,
+     157.4
+    ],
+    "pendant": [
+     251.0,
+     79.9
+    ],
+    "glasses": [
+     251.0,
+     79.9
+    ]
+   },
+   "accessoryVisible": {
+    "glasses": true,
+    "earL": true,
+    "earR": true,
+    "pendant": true,
+    "crown": true,
+    "bow": true
+   },
+   "source": "bodywave-1.png",
+   "earGoldDetected": {
+    "earL": true,
+    "earR": true
+   }
+  },
+  "bodywave-2": {
+   "file": "frames/bodywave-2.webp",
+   "mask": "masks/bodywave-2.webp",
+   "skin": "skin/bodywave-2.webp",
+   "facing": "front",
+   "anchorQuality": "detected",
+   "anchors": {
+    "eyeMid": [
+     235.5,
+     114.8
+    ],
+    "ed": 34.86,
+    "angleDeg": -19.51,
+    "crown": [
+     212.2,
+     49.1
+    ],
+    "earL": [
+     210.9,
+     137.9
+    ],
+    "earR": [
+     272.4,
+     108.4
+    ],
+    "bow": [
+     254.6,
+     65.5
+    ],
+    "neck": [
+     260.5,
+     185.4
+    ],
+    "pendant": [
+     235.5,
+     114.8
+    ],
+    "glasses": [
+     235.5,
+     114.8
+    ]
+   },
+   "accessoryVisible": {
+    "glasses": true,
+    "earL": true,
+    "earR": true,
+    "pendant": true,
+    "crown": true,
+    "bow": true
+   },
+   "source": "bodywave-2.png",
+   "earGoldDetected": {
+    "earL": true,
+    "earR": false
+   }
+  },
+  "bodywave-3": {
+   "file": "frames/bodywave-3.webp",
+   "mask": "masks/bodywave-3.webp",
+   "skin": "skin/bodywave-3.webp",
+   "facing": "front",
+   "anchorQuality": "detected",
+   "anchors": {
+    "eyeMid": [
+     263.0,
+     142.8
+    ],
+    "ed": 32.74,
+    "angleDeg": -16.79,
+    "crown": [
+     244.1,
+     80.1
+    ],
+    "earL": [
+     239.0,
+     163.4
+    ],
+    "earR": [
+     298.0,
+     138.5
+    ],
+    "bow": [
+     283.2,
+     97.4
+    ],
+    "neck": [
+     283.4,
+     210.2
+    ],
+    "pendant": [
+     263.0,
+     142.8
+    ],
+    "glasses": [
+     263.0,
+     142.8
+    ]
+   },
+   "accessoryVisible": {
+    "glasses": true,
+    "earL": true,
+    "earR": true,
+    "pendant": true,
+    "crown": true,
+    "bow": true
+   },
+   "source": "bodywave-3.png",
+   "earGoldDetected": {
+    "earL": false,
+    "earR": false
+   }
+  },
+  "bodywave-4": {
+   "file": "frames/bodywave-4.webp",
+   "mask": "masks/bodywave-4.webp",
+   "skin": "skin/bodywave-4.webp",
+   "facing": "front",
+   "anchorQuality": "detected",
+   "anchors": {
+    "eyeMid": [
+     253.7,
+     158.8
+    ],
+    "ed": 33.43,
+    "angleDeg": -11.97,
+    "crown": [
+     239.8,
+     93.4
+    ],
+    "earL": [
+     227.4,
+     177.6
+    ],
+    "earR": [
+     289.6,
+     157.3
+    ],
+    "bow": [
+     278.1,
+     114.3
+    ],
+    "neck": [
+     268.6,
+     229.1
+    ],
+    "pendant": [
+     253.7,
+     158.8
+    ],
+    "glasses": [
+     253.7,
+     158.8
+    ]
+   },
+   "accessoryVisible": {
+    "glasses": true,
+    "earL": true,
+    "earR": true,
+    "pendant": true,
+    "crown": true,
+    "bow": true
+   },
+   "source": "bodywave-4.png",
+   "earGoldDetected": {
+    "earL": false,
+    "earR": false
+   }
+  },
+  "bodywave-5": {
+   "file": "frames/bodywave-5.webp",
+   "mask": "masks/bodywave-5.webp",
+   "skin": "skin/bodywave-5.webp",
+   "facing": "front",
+   "anchorQuality": "detected",
+   "anchors": {
+    "eyeMid": [
+     269.6,
+     145.8
+    ],
+    "ed": 31.84,
+    "angleDeg": 19.0,
+    "crown": [
+     290.4,
+     85.6
+    ],
+    "earL": [
+     238.9,
+     148.3
+    ],
+    "earR": [
+     299.7,
+     162.2
+    ],
+    "bow": [
+     311.4,
+     121.4
+    ],
+    "neck": [
+     247.3,
+     210.5
+    ],
+    "pendant": [
+     269.6,
+     145.8
+    ],
+    "glasses": [
+     269.6,
+     145.8
+    ]
+   },
+   "accessoryVisible": {
+    "glasses": true,
+    "earL": true,
+    "earR": true,
+    "pendant": true,
+    "crown": true,
+    "bow": true
+   },
+   "source": "bodywave-5.png",
+   "earGoldDetected": {
+    "earL": true,
+    "earR": true
+   }
+  },
+  "bodywave-6": {
+   "file": "frames/bodywave-6.webp",
+   "mask": "masks/bodywave-6.webp",
+   "skin": "skin/bodywave-6.webp",
+   "facing": "front",
+   "anchorQuality": "detected",
+   "anchors": {
+    "eyeMid": [
+     245.9,
+     113.6
+    ],
+    "ed": 34.7,
+    "angleDeg": -15.32,
+    "crown": [
+     227.6,
+     46.6
+    ],
+    "earL": [
+     219.9,
+     134.7
+    ],
+    "earR": [
+     283.1,
+     109.9
+    ],
+    "bow": [
+     268.6,
+     66.0
+    ],
+    "neck": [
+     265.7,
+     185.5
+    ],
+    "pendant": [
+     245.9,
+     113.6
+    ],
+    "glasses": [
+     245.9,
+     113.6
+    ]
+   },
+   "accessoryVisible": {
+    "glasses": true,
+    "earL": true,
+    "earR": true,
+    "pendant": true,
+    "crown": true,
+    "bow": true
+   },
+   "source": "bodywave-6.png",
+   "earGoldDetected": {
+    "earL": false,
     "earR": false
    }
   }
