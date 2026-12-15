@@ -1,4 +1,4 @@
-:HL["/Lionels-Apps/sammelkarten/_next/static/chunks/0cx1_-ujjfd-w.css","style"]
+:HL["/Lionels-Apps/sammelkarten/_next/static/chunks/1n-qk8czc64sb.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"9p2XjiNunQou0o-OvRKfz","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"Y1eZDnMA3Jl2-ahHAjXdP","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
