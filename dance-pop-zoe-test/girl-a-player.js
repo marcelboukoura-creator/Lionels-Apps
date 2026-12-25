@@ -3,7 +3,7 @@
    and runs in a worker. Only idle + the next move are decoded. */
 (function () {
   const BASE = new URL("girl-a/", document.currentScript.src);
-  const ASSET_V = "13";
+  const ASSET_V = "14";
   function assetUrl(rel) {
     const u = new URL(rel, BASE);
     u.searchParams.set("v", ASSET_V);
@@ -117,7 +117,7 @@
   ];
   const LOOK_BY = {};
   LOOKS.forEach(function (o) { LOOK_BY[o.id] = o; });
-  const PONY_OUTFITS = { sport: 1, casual: 1, hunter: 1, stage: 1 };
+  const PONY_OUTFITS = { sport: 1, casual: 1, hunter: 1, stage: 1, dress: 1, hoodie: 1, overalls: 1, gala: 1 };
   const SKIN = [
     { name: "Ganz hell", swatch: "#F6D3C2", hex: "#F6D3C2" },
     { name: "Normal", swatch: "#EFB89A", hex: "#EFB89A", base: true },
