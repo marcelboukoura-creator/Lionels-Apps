@@ -3,7 +3,7 @@
    and runs in a worker. Only idle + the next move are decoded. */
 (function () {
   const BASE = new URL("girl-a/", document.currentScript.src);
-  const ASSET_V = "12";
+  const ASSET_V = "14";
   function assetUrl(rel) {
     const u = new URL(rel, BASE);
     u.searchParams.set("v", ASSET_V);
@@ -117,6 +117,7 @@
   ];
   const LOOK_BY = {};
   LOOKS.forEach(function (o) { LOOK_BY[o.id] = o; });
+  const PONY_OUTFITS = { sport: 1, casual: 1, hunter: 1, stage: 1, dress: 1, hoodie: 1, overalls: 1, gala: 1 };
   const SKIN = [
     { name: "Ganz hell", swatch: "#F6D3C2", hex: "#F6D3C2" },
     { name: "Normal", swatch: "#EFB89A", hex: "#EFB89A", base: true },
@@ -197,7 +198,7 @@
         if (o.overalls != null) look.overalls = clamp(o.overalls, OVERALLS.length);
         if (o.gala != null) look.gala = clamp(o.gala, GALA.length);
         look.hairStyle = o.hairStyle === "ponytail" ? "ponytail" : "waves";
-        if (look.outfit !== "sport") look.hairStyle = "waves";
+        if (!PONY_OUTFITS[look.outfit]) look.hairStyle = "waves";
         if (o.hair != null) look.hair = clamp(o.hair, HAIR.length);
         if (o.top != null) look.top = clamp(o.top, CLOTH.length);
         if (o.skirt != null) look.skirt = clamp(o.skirt, CLOTH.length);
@@ -929,11 +930,11 @@
   }
   function activeRoot() {
     const meta = LOOK_BY[look.outfit] || LOOKS[0];
-    if (look.outfit === "sport" && look.hairStyle === "ponytail") return "looks/girl-a-sport-ponytail/";
+    if (look.hairStyle === "ponytail" && PONY_OUTFITS[look.outfit]) return "looks/girl-a-" + look.outfit + "-ponytail/";
     return meta.root;
   }
   function hairStyleFor(style, outfit) {
-    return style === "ponytail" && outfit === "sport" ? "ponytail" : "waves";
+    return style === "ponytail" && PONY_OUTFITS[outfit] ? "ponytail" : "waves";
   }
   function rearmCurrent() {
     const id = look.outfit;
@@ -1028,7 +1029,7 @@
     const outfit = ids[Math.floor(Math.random() * ids.length)];
     setLook({
       outfit: outfit,
-      hairStyle: outfit === "sport" && Math.random() < 0.5 ? "ponytail" : "waves",
+      hairStyle: PONY_OUTFITS[outfit] && Math.random() < 0.5 ? "ponytail" : "waves",
       hair: Math.floor(Math.random() * HAIR.length),
       dress: Math.floor(Math.random() * DRESS.length),
       stage: Math.floor(Math.random() * STAGE.length),
@@ -1075,7 +1076,7 @@
       hoodie: clamp(o.hoodie, HOODIE.length),
       overalls: clamp(o.overalls, OVERALLS.length),
       gala: clamp(o.gala, GALA.length),
-      hairStyle: o.outfit === "sport" && o.hairStyle === "ponytail" ? "ponytail" : "waves",
+      hairStyle: PONY_OUTFITS[o.outfit] && o.hairStyle === "ponytail" ? "ponytail" : "waves",
       hair: clamp(o.hair, HAIR.length),
       top: clamp(o.top, CLOTH.length),
       skirt: clamp(o.skirt, CLOTH.length),
