@@ -3,7 +3,7 @@
    and runs in a worker. Only idle + the next move are decoded. */
 (function () {
   const BASE = new URL("girl-a/", document.currentScript.src);
-  const ASSET_V = "14";
+  const ASSET_V = "15";
   function assetUrl(rel) {
     const u = new URL(rel, BASE);
     u.searchParams.set("v", ASSET_V);
@@ -117,7 +117,8 @@
   ];
   const LOOK_BY = {};
   LOOKS.forEach(function (o) { LOOK_BY[o.id] = o; });
-  const PONY_OUTFITS = { sport: 1, casual: 1, hunter: 1, stage: 1, dress: 1, hoodie: 1, overalls: 1, gala: 1 };
+  const PONY_OUTFITS = { cardigan: 1, sport: 1, casual: 1, hunter: 1, stage: 1, dress: 1, hoodie: 1, overalls: 1, gala: 1 };
+  const TWIN_OUTFITS = { sport: 1, casual: 1 };
   const SKIN = [
     { name: "Ganz hell", swatch: "#F6D3C2", hex: "#F6D3C2" },
     { name: "Normal", swatch: "#EFB89A", hex: "#EFB89A", base: true },
@@ -197,8 +198,7 @@
         if (o.hoodie != null) look.hoodie = clamp(o.hoodie, HOODIE.length);
         if (o.overalls != null) look.overalls = clamp(o.overalls, OVERALLS.length);
         if (o.gala != null) look.gala = clamp(o.gala, GALA.length);
-        look.hairStyle = o.hairStyle === "ponytail" ? "ponytail" : "waves";
-        if (!PONY_OUTFITS[look.outfit]) look.hairStyle = "waves";
+        look.hairStyle = hairStyleFor(o.hairStyle, look.outfit);
         if (o.hair != null) look.hair = clamp(o.hair, HAIR.length);
         if (o.top != null) look.top = clamp(o.top, CLOTH.length);
         if (o.skirt != null) look.skirt = clamp(o.skirt, CLOTH.length);
@@ -931,10 +931,19 @@
   function activeRoot() {
     const meta = LOOK_BY[look.outfit] || LOOKS[0];
     if (look.hairStyle === "ponytail" && PONY_OUTFITS[look.outfit]) return "looks/girl-a-" + look.outfit + "-ponytail/";
+    if (look.hairStyle === "twintails" && TWIN_OUTFITS[look.outfit]) return "looks/girl-a-" + look.outfit + "-twintails/";
     return meta.root;
   }
   function hairStyleFor(style, outfit) {
-    return style === "ponytail" && PONY_OUTFITS[outfit] ? "ponytail" : "waves";
+    if (style === "ponytail" && PONY_OUTFITS[outfit]) return "ponytail";
+    if (style === "twintails" && TWIN_OUTFITS[outfit]) return "twintails";
+    return "waves";
+  }
+  function randomHairStyle(outfit) {
+    const styles = ["waves"];
+    if (PONY_OUTFITS[outfit]) styles.push("ponytail");
+    if (TWIN_OUTFITS[outfit]) styles.push("twintails");
+    return styles[Math.floor(Math.random() * styles.length)];
   }
   function rearmCurrent() {
     const id = look.outfit;
@@ -1029,7 +1038,7 @@
     const outfit = ids[Math.floor(Math.random() * ids.length)];
     setLook({
       outfit: outfit,
-      hairStyle: PONY_OUTFITS[outfit] && Math.random() < 0.5 ? "ponytail" : "waves",
+      hairStyle: randomHairStyle(outfit),
       hair: Math.floor(Math.random() * HAIR.length),
       dress: Math.floor(Math.random() * DRESS.length),
       stage: Math.floor(Math.random() * STAGE.length),
@@ -1076,7 +1085,7 @@
       hoodie: clamp(o.hoodie, HOODIE.length),
       overalls: clamp(o.overalls, OVERALLS.length),
       gala: clamp(o.gala, GALA.length),
-      hairStyle: PONY_OUTFITS[o.outfit] && o.hairStyle === "ponytail" ? "ponytail" : "waves",
+      hairStyle: hairStyleFor(o.hairStyle, o.outfit),
       hair: clamp(o.hair, HAIR.length),
       top: clamp(o.top, CLOTH.length),
       skirt: clamp(o.skirt, CLOTH.length),
